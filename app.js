@@ -164,7 +164,55 @@
     }
   }
 
+  // جولة الأقسام: زرار لكل قسم بيظهر صورته وشرحه (والأسهم بتتنقل بينهم).
+  function setupTour() {
+    const tabs = Array.from(document.querySelectorAll('.tour-tab'));
+    if (!tabs.length) return;
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const panel = byId(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    };
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = i === 0 ? 0 : -1;
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        // الصفحة من اليمين للشمال: السهم الشمال = اللي بعده.
+        const step = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+  }
+
+  // يوتيوب بيتحمّل بس لما الزائر يدوس تشغيل (الصفحة تفضل خفيفة).
+  function setupVideos() {
+    const intro = byId('intro-video');
+    const yt = byId('yt-play');
+    if (yt) {
+      yt.addEventListener('click', () => {
+        if (intro) intro.pause();
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+        frame.title = 'شرح برنامج LimitX';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        yt.replaceWith(frame);
+      }, { once: true });
+    }
+  }
+
   function start() {
+    setupTour();
+    setupVideos();
     setupHero();
     applyLinks();
     renderVersion(FALLBACK.version);

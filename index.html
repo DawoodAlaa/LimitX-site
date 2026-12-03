@@ -14,18 +14,19 @@
       content="خطوطك وعمولاتك وجرد الدرج في برنامج واحد شغال من غير نت. حمّله وابدأ بأول شهر بـ 99 ج."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://dawoodalaa.github.io/LimitX-site/assets/limitx-icon.png" />
+    <meta property="og:image" content="https://dawoodalaa.github.io/LimitX-site/assets/app/desk-ops.jpg" />
     <title>LimitX | برنامج إدارة محل الكاش</title>
     <link rel="icon" href="assets/limitx-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></symbol>
       <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></symbol>
       <symbol id="i-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M9 20h6M12 16v4" /></symbol>
     </svg>
 
@@ -41,10 +42,11 @@
         </span>
       </a>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="#screens">البرنامج من جوه</a>
+        <a href="#tour">المميزات</a>
+        <a href="#videos">الفيديو</a>
         <a href="#pricing">الأسعار</a>
-        <a href="#install">طريقة التثبيت</a>
-        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#download">التحميل</a>
+        <a href="#faq">الأسئلة</a>
       </nav>
       <a class="button button-small button-outline" href="#download" data-dl="auto" data-short="1"><svg class="dl-icon"><use href="#i-download" /></svg><span data-label>تحميل البرنامج</span></a>
     </header>
@@ -55,8 +57,8 @@
           <p class="pill"><span class="status-dot"></span> أول شهر بـ 99 ج على أي باقة — وضمان استرجاع فلوسك 7 أيام</p>
           <h1>محل الكاش بتاعك،<br /><em>من غير دفاتر.</em></h1>
           <p class="hero-lead">
-            خطوطك والليميت والعمولات وجرد الدرج والخوارج في برنامج واحد.
-            تسجّل العملية والباقي بيتحسب لوحده، حتى لو النت فصل.
+            سجّل السحب والإيداع، والبرنامج يحسب العمولة ورصيد كل خط والليمت وجرد الدرج لوحده —
+            حتى لو النت فصل.
           </p>
 
           <div id="hero-cta" class="hero-cta">
@@ -64,6 +66,7 @@
             <a id="hero-windows" class="button button-secondary button-big" href="#download" data-dl="windows"><svg class="dl-icon"><use href="#i-download" /></svg><span data-label>تحميل للويندوز</span></a>
           </div>
           <p id="hero-meta" class="hero-meta">Android وWindows</p>
+          <a class="watch-link" href="#videos"><span class="watch-icon"><svg><use href="#i-play" /></svg></span>شوف البرنامج في دقيقة</a>
 
           <div id="inapp-note" class="notice" hidden>
             <span><strong>التحميل ممكن ما يشتغلش من جوه فيسبوك أو إنستجرام.</strong> افتح الصفحة في Chrome وحمّل من هناك.</span>
@@ -79,69 +82,203 @@
           </div>
 
           <ul class="hero-points">
-            <li>أول شهر بـ 99 ج</li>
             <li>شغال من غير نت</li>
             <li>موبايل وتابلت وكمبيوتر</li>
+            <li>كل موظف برقم سري</li>
             <li>دعم مباشر على واتساب</li>
           </ul>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <img class="desk-shot" src="assets/shot-desktop.jpg" alt="" width="1200" height="750" />
-          <div class="phone"><img src="assets/shot-ops.jpg" alt="" width="600" height="1298" /></div>
+          <img class="desk-shot" src="assets/app/desk-ops.jpg" alt="" width="1440" height="900" />
+          <div class="phone"><img src="assets/app/phone-ops.jpg" alt="" width="540" height="1168" /></div>
         </div>
       </section>
 
-      <section id="screens" class="section section-muted">
+      <section id="tour" class="section section-muted">
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow">البرنامج من جوه</p>
-            <h2>كل اللي المحل محتاجه في مكان واحد.</h2>
-            <p>بدل الدفتر والآلة الحاسبة: العملية بتتسجل مرة واحدة، والأرصدة والعمولات والجرد بيتحسبوا لوحدهم.</p>
+            <h2>اختار القسم وشوف بنفسك.</h2>
+            <p>دي شاشات البرنامج الحقيقية. العملية بتتسجل مرة واحدة، وكل الحسابات بتطلع لوحدها.</p>
           </div>
-          <div class="screens">
-            <article class="screen-card">
-              <div class="phone phone-small"><img src="assets/shot-limits.jpg" alt="شاشة الخطوط والليميت في LimitX" width="560" height="840" loading="lazy" /></div>
-              <h3>الخطوط والليميت</h3>
-              <p>كل خطوطك وأرصدتها قدامك، وتعرف الباقي من اليومي والشهري قبل ما تسحب.</p>
-            </article>
-            <article class="screen-card">
-              <div class="phone phone-small"><img src="assets/shot-fees.jpg" alt="شاشة العمولات في LimitX" width="560" height="840" loading="lazy" /></div>
-              <h3>العمولات</h3>
-              <p>العمولة بتتحسب مع كل سحب وإيداع، وتشوف مكسب اليوم والشهر في أي لحظة.</p>
-            </article>
-            <article class="screen-card">
-              <div class="phone phone-small"><img src="assets/shot-jard.jpg" alt="شاشة الجرد في LimitX" width="560" height="840" loading="lazy" /></div>
-              <h3>جرد الدرج</h3>
-              <p>تكتب الفلوس اللي في الدرج، والبرنامج يقولك فيه عجز ولا زيادة وبكام.</p>
-            </article>
-            <article class="screen-card">
-              <div class="phone phone-small"><img src="assets/shot-log.jpg" alt="سجل العمليات في LimitX" width="560" height="840" loading="lazy" /></div>
-              <h3>سجل كل حركة</h3>
-              <p>كل عملية باسم اللي عملها ووقتها، وتقدر تدوّر على أي رقم أو مبلغ.</p>
-            </article>
+          <div class="tour-tabs" role="tablist" aria-label="أقسام البرنامج"><button class="tour-tab is-active" type="button" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="true">العمليات</button><button class="tour-tab" type="button" role="tab" id="tab-lines" aria-controls="panel-lines" aria-selected="false">الخطوط</button><button class="tour-tab" type="button" role="tab" id="tab-sms" aria-controls="panel-sms" aria-selected="false">رسايل المحافظ</button><button class="tour-tab" type="button" role="tab" id="tab-jard" aria-controls="panel-jard" aria-selected="false">الجرد</button><button class="tour-tab" type="button" role="tab" id="tab-fees" aria-controls="panel-fees" aria-selected="false">العمولات</button><button class="tour-tab" type="button" role="tab" id="tab-debtors" aria-controls="panel-debtors" aria-selected="false">الخوارج</button><button class="tour-tab" type="button" role="tab" id="tab-machines" aria-controls="panel-machines" aria-selected="false">مكن الدفع</button><button class="tour-tab" type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false">السجل</button><button class="tour-tab" type="button" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false">النسخ الاحتياطي</button><button class="tour-tab" type="button" role="tab" id="tab-reader" aria-controls="panel-reader" aria-selected="false">تطبيق القارئ</button></div>
+
+          <div class="tour-panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops">
+            <div class="tour-copy">
+              <h3>سحب وإيداع في ثواني</h3>
+              <p>اختار الخط واكتب المبلغ، والبرنامج يحسب الباقي.</p>
+              <ul class="checks"><li>العمولة بتتحسب لوحدها: من العميل أو من المبلغ.</li><li>رصيد الخط والفاضل من الليمت قدامك قبل ما تنفّذ.</li><li>العميل هيدفع بعدين؟ علّم «آجل» وتتسجل عليه في الخوارج.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-ops.jpg" />
+                <img class="shot" src="assets/app/desk-ops.jpg" alt="شاشة العمليات في LimitX" width="1440" height="900" loading="eager" />
+              </picture>
+            </div>
           </div>
-          <div class="benefits">
-            <article class="card benefit"><span class="benefit-icon">⌁</span><div><h3>شغال من غير نت</h3><p>الشغل اليومي كله على الجهاز، من غير انتظار اتصال.</p></div></article>
-            <article class="card benefit"><span class="benefit-icon">◈</span><div><h3>كل كاشير برقم سري</h3><p>كل موظف بحسابه، وكل حركة بتتسجل باسمه.</p></div></article>
-            <article class="card benefit"><span class="benefit-icon">↻</span><div><h3>نسخة احتياطية</h3><p>بياناتك ترجع على أي جهاز جديد في دقايق.</p></div></article>
+          <div class="tour-panel" id="panel-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
+            <div class="tour-copy">
+              <h3>كل خطوطك برصيدها وليمتها</h3>
+              <p>فودافون وأورنج واتصالات ووي — كل خط في كارت واضح.</p>
+              <ul class="checks"><li>المستخدم من الليمت اليومي والشهري بالنسبة.</li><li>دوّر على أي خط بالاسم أو الرقم.</li><li>وقّف خط مؤقتًا لحد ما يرجع، من غير ما تمسحه.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-lines.jpg" />
+                <img class="shot" src="assets/app/desk-lines.jpg" alt="شاشة الخطوط في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-sms" role="tabpanel" aria-labelledby="tab-sms" hidden>
+            <div class="tour-copy">
+              <h3>العملية بتتسجل من رسالة المحفظة</h3>
+              <p>رسالة الاستلام توصل موبايل الشريحة، فيظهر كارت على البرنامج.</p>
+              <ul class="checks"><li>دوسة واحدة «سجّلها» — أو بتتسجل لوحدها بعد دقيقة.</li><li>البرنامج بيراجع الراسل والوقت والرصيد قبل ما يسجّل.</li><li>رسالة مزيفة أو رصيد مش مطابق؟ بتتوقف ومش بتتسجل.</li></ul>
+            </div>
+            <div class="tour-media tour-media-pair">
+              <img class="shot shot-card" src="assets/app/sms-card.jpg" alt="كارت عملية سحب من رسالة المحفظة" width="520" height="1118" loading="lazy" />
+              <img class="shot shot-card" src="assets/app/sms-fake.jpg" alt="رسالة فيها مشكلة متسجلتش" width="520" height="1118" loading="lazy" />
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-jard" role="tabpanel" aria-labelledby="tab-jard" hidden>
+            <div class="tour-copy">
+              <h3>الجرد في ثانية</h3>
+              <p>البرنامج عارف المفروض في الدرج كام: رأس المال ناقص الخطوط ناقص الخوارج.</p>
+              <ul class="checks"><li>عدّ فلوسك واكتب الرقم — زيادة ولا عجز على طول.</li><li>كل جرد متسجل بتاريخه ونتيجته.</li><li>زيادات رأس المال متسجلة لوحدها.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-jard.jpg" />
+                <img class="shot" src="assets/app/desk-jard.jpg" alt="شاشة الجرد في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-fees" role="tabpanel" aria-labelledby="tab-fees" hidden>
+            <div class="tour-copy">
+              <h3>صافي ربحك بالظبط</h3>
+              <p>عمولات السحب والإيداع ناقص الخصومات، لأي فترة.</p>
+              <ul class="checks"><li>النهارده، امبارح، الأسبوع، الشهر — بدوسة.</li><li>عدّل عمولة واكتب السبب.</li><li>خصم العميل دفعه بعدين؟ علّمه «مسدد».</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-fees.jpg" />
+                <img class="shot" src="assets/app/desk-fees.jpg" alt="شاشة العمولات في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-debtors" role="tabpanel" aria-labelledby="tab-debtors" hidden>
+            <div class="tour-copy">
+              <h3>مين عليه كام… متسجل</h3>
+              <p>كل اللي عليهم فلوس في قايمة واحدة بالمبلغ والتاريخ.</p>
+              <ul class="checks"><li>تسديد جزئي أو كامل في ثانية.</li><li>العمليات الآجلة بتتسجل هنا لوحدها.</li><li>كل حركة لكل شخص متسجلة.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-debtors.jpg" />
+                <img class="shot" src="assets/app/desk-debtors.jpg" alt="شاشة الخوارج في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-machines" role="tabpanel" aria-labelledby="tab-machines" hidden>
+            <div class="tour-copy">
+              <h3>ومكن الدفع كمان</h3>
+              <p>فوري وأمان ومصاري وضامن — قسم لوحده بدرجه ورأس ماله.</p>
+              <ul class="checks"><li>فواتير وكروت وباقات وسحب وإيداع محافظ.</li><li>الكروت والباقات جاهزة بأسعارها — دوسة وتسجّل.</li><li>رصيد كل مكنة وربحك وجرد المكن لوحده.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-machines.jpg" />
+                <img class="shot" src="assets/app/desk-machines.jpg" alt="شاشة مكن الدفع في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+            <div class="tour-copy">
+              <h3>كل حركة باسم اللي عملها</h3>
+              <p>سجل كامل لكل عملية وتعديل، بالوقت واسم الموظف.</p>
+              <ul class="checks"><li>دوّر برقم أو مبلغ أو تاريخ.</li><li>فلتر: سحب، إيداع، جرد، تعديل خط…</li><li>عملية اتسجلت غلط؟ تراجع عنها.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-log.jpg" />
+                <img class="shot" src="assets/app/desk-log.jpg" alt="شاشة السجل في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+            <div class="tour-copy">
+              <h3>شغلك محفوظ دايمًا</h3>
+              <p>نسخة من شغلك بتترفع لوحدها، ونسخة على الجهاز كمان.</p>
+              <ul class="checks"><li>احفظ ملف أو ابعته واتساب أو درايف.</li><li>غيّرت الجهاز؟ استرجع كل حاجة في دقايق.</li><li>مفيش حاجة بتضيع لو الجهاز باظ.</li></ul>
+            </div>
+            <div class="tour-media">
+              <picture>
+                <source media="(max-width: 680px)" srcset="assets/app/phone-backup.jpg" />
+                <img class="shot" src="assets/app/desk-backup.jpg" alt="شاشة النسخ الاحتياطي في LimitX" width="1440" height="900" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+          <div class="tour-panel" id="panel-reader" role="tabpanel" aria-labelledby="tab-reader" hidden>
+            <div class="tour-copy">
+              <h3>موبايل الشرايح يشتغل معاك</h3>
+              <p>تطبيق صغير على الموبايل اللي فيه شرايح المحافظ: بيبعت رسايلها للبرنامج.</p>
+              <ul class="checks"><li>بيتربط بكود من البرنامج بس — من غير حساب.</li><li>موبايل واحد مجاني، والزيادة بـ 50 ج في الشهر.</li><li>بيطلّع كود الإيداع جاهز تنسخه.</li></ul>
+            </div>
+            <div class="tour-media">
+              <img class="shot" src="assets/app/reader.jpg" alt="شاشات تطبيق LimitX Reader" width="1400" height="765" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="how-it-works" class="section container">
-        <div class="section-heading compact-heading">
-          <p class="eyebrow">ابدأ في دقائق</p>
-          <h2>من التحميل لأول عملية.</h2>
+      <section id="videos" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">اتفرج</p>
+          <h2>شوف LimitX شغال.</h2>
+          <p>فيديو قصير يعرّفك بالبرنامج، وشرح كامل خطوة بخطوة من رأس المال لحد آخر جرد.</p>
         </div>
-        <div class="steps-grid">
-          <article class="step-card"><span>1</span><h3>حمّل البرنامج</h3><p>على الموبايل أو التابلت أو الكمبيوتر اللي في المحل.</p></article>
-          <article class="step-card"><span>2</span><h3>اعمل حسابك</h3><p>البرنامج بيمشي معاك خطوة بخطوة: رأس المال، الخطوط، العمولة، والموظفين.</p></article>
-          <article class="step-card"><span>3</span><h3>فعّل على واتساب</h3><p>اختار باقتك على حسب عدد خطوطك وابعتلنا، وبعد الدفع بنفعّلك على طول. لحد ما تتفعّل جهّز خطوطك.</p></article>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <video id="intro-video" controls playsinline preload="none" poster="assets/intro-poster.jpg" src="assets/limitx-intro.mp4"></video>
+            </div>
+            <div class="video-text">
+              <h3>LimitX في دقيقة</h3>
+              <p>أهم المميزات في أقل من دقيقة.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <button id="yt-play" class="yt-lite" type="button" data-yt="tbESDN-RKYg" aria-label="شغّل شرح البرنامج الكامل">
+                <img src="assets/tutorial-poster.jpg" alt="" width="540" height="960" loading="lazy" />
+                <span class="play-badge"><svg><use href="#i-play" /></svg></span>
+              </button>
+            </div>
+            <div class="video-text">
+              <h3>شرح البرنامج كامل</h3>
+              <p>كل قسم خطوة بخطوة — على يوتيوب.</p>
+              <a class="text-link" href="https://youtu.be/tbESDN-RKYg" target="_blank" rel="noopener">افتحه على يوتيوب ←</a>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section id="pricing" class="section section-muted">
+      <section id="how-it-works" class="section section-muted">
+        <div class="container">
+          <div class="section-heading compact-heading">
+            <p class="eyebrow">ابدأ في دقائق</p>
+            <h2>3 خطوات وتبدأ.</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span>1</span><h3>حمّل البرنامج</h3><p>على الموبايل أو التابلت أو الكمبيوتر اللي في المحل.</p></article>
+            <article class="step-card"><span>2</span><h3>اعمل حسابك</h3><p>بالإيميل ورقم الواتساب، وقولنا عندك كام خط.</p></article>
+            <article class="step-card"><span>3</span><h3>فعّل على واتساب</h3><p>اختار باقتك وابعتلنا، وبعد الدفع بنفعّلك على طول. لحد ما تتفعّل جهّز خطوطك.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow">الأسعار</p>
@@ -177,7 +314,8 @@
         </div>
       </section>
 
-      <section id="download" class="section container">
+      <section id="download" class="section section-muted">
+        <div class="container">
         <div class="section-heading">
           <p class="eyebrow">التحميل الرسمي — الإصدار <span data-version>1.3.0</span></p>
           <h2>اختار جهازك وحمّل على طول.</h2>
@@ -189,7 +327,7 @@
             <h3>LimitX للأندرويد</h3>
             <p>ملف APK للتثبيت المباشر على الموبايل أو التابلت.</p>
             <a id="download-android" class="button button-primary button-wide" href="https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.3.0/LimitX-App-1.3.0.apk" data-dl="android"><svg class="dl-icon"><use href="#i-download" /></svg>تحميل APK</a>
-            <small>حوالي 66 ميجا — Android 8.0 أو أحدث — <a class="inline-link" href="#install-android">طريقة التثبيت</a></small>
+            <small>حوالي 24 ميجا — Android 8.0 أو أحدث — <a class="inline-link" href="#install-android">طريقة التثبيت</a></small>
           </article>
           <article class="download-card" data-platform-card="windows">
             <div class="download-card-top"><span class="platform-icon"><svg><use href="#i-desktop" /></svg></span><span class="platform-tag">للكمبيوتر</span></div>
@@ -218,9 +356,10 @@
             <small>حوالي 55 ميجا — Android 8.0 أو أحدث — <a class="inline-link" href="privacy.html#sms">الخصوصية</a></small>
           </div>
         </article>
+        </div>
       </section>
 
-      <section id="install" class="section section-muted">
+      <section id="install" class="section">
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow">طريقة التثبيت</p>
@@ -260,11 +399,12 @@
         </div>
       </section>
 
-      <section id="faq" class="section container">
-        <div class="faq-layout">
+      <section id="faq" class="section section-muted">
+        <div class="container faq-layout">
           <div class="section-heading compact-heading"><p class="eyebrow">محتاج تعرف إيه؟</p><h2>أسئلة سريعة.</h2><p>لو مش لاقي إجابتك، كلمنا مباشرة.</p><a class="text-link" href="https://wa.me/201002010877" target="_blank" rel="noopener">كلم الدعم على واتساب ←</a></div>
           <div class="faq-list">
             <details open><summary>إزاي أشترك؟</summary><p>حمّل البرنامج واعمل حسابك، واختار باقتك على حسب عدد خطوطك وابعتلنا على واتساب. بعد الدفع بنفعّلك على طول، وأول شهر بـ 99 ج. ولحد ما تتفعّل تقدر تجهّز خطوطك. ولو البرنامج ماعجبكش خلال 7 أيام من الدفع، بنرجّعلك فلوسك.</p></details>
+            <details><summary>فيه شرح للبرنامج؟</summary><p>أيوه. فيه <a class="inline-link" href="#videos">فيديو شرح كامل</a> على يوتيوب، وكل قسم جوه البرنامج فيه زرار «شرح القسم». ولو وقفت في حاجة كلمنا على واتساب.</p></details>
             <details><summary>هل LimitX محتاج نت على طول؟</summary><p>لا. الشغل اليومي والبيانات على الجهاز وبيشتغلوا من غير نت. البرنامج محتاج اتصال كل فترة بس عشان يتأكد من الاشتراك.</p></details>
             <details><summary>ليه الجهاز بيطلّع تحذير وقت التثبيت؟</summary><p>لأن البرنامج بينزل من موقعنا مباشرة مش من متجر التطبيقات، وأي برنامج بالشكل ده بيظهرله نفس السؤال. الخطوات مشروحة في <a class="inline-link" href="#install">طريقة التثبيت</a>.</p></details>
             <details><summary>أقدر أشتغل على أكتر من جهاز؟</summary><p>الاشتراك لجهاز واحد. تقدر تنقل شغلك لجهاز جديد في أي وقت بالنسخة الاحتياطية.</p></details>
@@ -275,15 +415,17 @@
         </div>
       </section>
 
-      <section class="final-cta section-muted">
+      <section class="final-cta">
         <div class="container">
           <h2>ابدأ LimitX في محلك النهارده.</h2>
           <p>أول شهر بـ 99 ج على أي باقة، وضمان استرجاع فلوسك 7 أيام.</p>
-          <a class="button button-primary button-big" href="#download" data-dl="auto"><svg class="dl-icon"><use href="#i-download" /></svg><span data-label>حمّل البرنامج</span></a>
+          <div class="final-actions">
+            <a class="button button-primary button-big" href="#download" data-dl="auto"><svg class="dl-icon"><use href="#i-download" /></svg><span data-label>حمّل البرنامج</span></a>
+            <a class="button button-secondary button-big" href="https://wa.me/201002010877" target="_blank" rel="noopener">كلمنا على واتساب</a>
+          </div>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container footer-inner">
         <a class="brand" href="#top"><span class="brand-mark"><img src="assets/limitx-icon.png" alt="" width="34" height="34" /></span><span><strong>LimitX</strong><small>إدارة محل الكاش</small></span></a>
@@ -296,6 +438,6 @@
       <a class="button button-primary button-wide" href="#download" data-dl="auto"><svg class="dl-icon"><use href="#i-download" /></svg><span data-label>حمّل البرنامج</span></a>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=10" defer></script>
+    <script src="app.js?v=11" defer></script>
   </body>
 </html>
