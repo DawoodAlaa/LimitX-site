@@ -4,14 +4,14 @@
   const API_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/version';
   const SITE_URL = 'https://dawoodalaa.github.io/LimitX-site/';
   const FALLBACK = {
-    version: '1.2.1',
-    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.2.1/LimitX-App-1.2.1.apk',
-    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.2.1/LimitX-Setup.exe',
+    version: '1.3.0',
+    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.3.0/LimitX-App-1.3.0.apk',
+    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.3.0/LimitX-Setup.exe',
     reader: 'https://github.com/DawoodAlaa/limitx-releases/releases/latest/download/LimitX-Reader.apk',
   };
   const LABELS = {
-    android: { main: 'حمّل للأندرويد مجانًا', alt: 'أو حمّل نسخة الأندرويد', short: 'تحميل للأندرويد', meta: 'ملف APK · حوالي 66 ميجا · Android 8 أو أحدث' },
-    windows: { main: 'حمّل للويندوز مجانًا', alt: 'أو حمّل نسخة الويندوز', short: 'تحميل للويندوز', meta: 'ملف Setup · حوالي 13 ميجا · Windows 10 أو أحدث' },
+    android: { main: 'حمّل للأندرويد', alt: 'أو حمّل نسخة الأندرويد', short: 'تحميل للأندرويد', meta: 'ملف APK · حوالي 24 ميجا · Android 8 أو أحدث' },
+    windows: { main: 'حمّل للويندوز', alt: 'أو حمّل نسخة الويندوز', short: 'تحميل للويندوز', meta: 'ملف Setup · حوالي 13 ميجا · Windows 10 أو أحدث' },
   };
 
   const byId = (id) => document.getElementById(id);
