@@ -4,9 +4,9 @@
   const API_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/version';
   const SITE_URL = 'https://dawoodalaa.github.io/LimitX-site/';
   const FALLBACK = {
-    version: '1.4.8',
-    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.8/LimitX-App-1.4.8.apk',
-    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.8/LimitX-Setup.exe',
+    version: '1.4.9',
+    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.9/LimitX-App-1.4.9.apk',
+    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.9/LimitX-Setup.exe',
     reader: 'https://github.com/DawoodAlaa/limitx-releases/releases/latest/download/LimitX-Reader.apk',
   };
   const LABELS = {
