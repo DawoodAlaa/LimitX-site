@@ -226,21 +226,127 @@
     });
   }
 
-  // يوتيوب بيتحمّل بس لما الزائر يدوس تشغيل (الصفحة تفضل خفيفة).
-  function setupVideos() {
-    const intro = byId('intro-video');
-    const yt = byId('yt-play');
-    if (yt) {
-      yt.addEventListener('click', () => {
-        if (intro) intro.pause();
-        const frame = document.createElement('iframe');
-        frame.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
-        frame.title = 'شرح برنامج LimitX';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        yt.replaceWith(frame);
-      }, { once: true });
+  // تجربة مصغّرة لعملية سحب أو إيداع، بنفس حساب البرنامج (1% مقرّبة لأقرب 5).
+  // كلها على الصفحة: مفيش حاجة بتتبعت لأي سيرفر.
+  function setupDemo() {
+    const form = byId('demo');
+    if (!form) return;
+    const lines = [
+      { name: 'فودافون كاش', balance: 18450, left: 18550 },
+      { name: 'أورنج كاش', balance: 22750, left: 28750 },
+      { name: 'وي باي', balance: 4100, left: 43900 },
+    ];
+    const state = { drawer: 10000, total: 0, ops: [] };
+    const amountInput = byId('demo-amount');
+    const num = (n) => Math.round(n).toLocaleString('en-US');
+    const egp = (n) => `${num(n)} ج.م`;
+    const picked = (name) => form.querySelector(`input[name="${name}"]:checked`).value;
+
+    function readAmount() {
+      const digits = amountInput.value
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[^0-9]/g, '')
+        .slice(0, 6);
+      if (amountInput.value !== digits) amountInput.value = digits;
+      return Number(digits || 0);
     }
+
+    function compute() {
+      const out = picked('demo-type') === 'out';
+      const index = Number(picked('demo-line'));
+      const line = lines[index];
+      const amount = readAmount();
+      const fee = out && amount > 0 ? Math.max(5, Math.round(amount / 100 / 5) * 5) : 0;
+      const fromAmount = picked('demo-fee') === 'amount';
+      const cash = out && fromAmount ? Math.max(0, amount - fee) : amount;
+      let error = '';
+      if (!out && amount > line.balance) error = `رصيد الخط ${egp(line.balance)} بس. اختار خط تاني أو قلّل المبلغ.`;
+      else if (!out && amount > line.left) error = `فاضل في ليمت اليوم ${egp(line.left)} بس. اختار خط تاني.`;
+      else if (out && amount - (fromAmount ? fee : 0) > state.drawer) error = `الدرج فيه ${egp(state.drawer)} بس.`;
+      return {
+        out, index, line, amount, fee, fromAmount, cash, error,
+        after: line.balance + (out ? amount : -amount),
+        left: line.left - (out ? 0 : amount),
+        // السحب: الكاش بيطلع من الدرج والعمولة بتفضل فيه. الإيداع: الكاش بيدخل.
+        drawerChange: out ? fee - amount : amount,
+      };
+    }
+
+    function render() {
+      const c = compute();
+      form.classList.toggle('is-in', !c.out);
+      byId('demo-fee-row').hidden = !c.out;
+      byId('demo-cash-label').textContent = c.out ? 'تسلّم للعميل كاش' : 'تستلم من العميل كاش';
+      byId('demo-cash').textContent = egp(c.cash);
+      byId('demo-cash-note').textContent = !c.out
+        ? `والخط يبعتله ${egp(c.amount)}`
+        : c.fromAmount ? `والعمولة ${egp(c.fee)} اتخصمت من المبلغ` : `وتاخد منه العمولة ${egp(c.fee)}`;
+      byId('demo-after').textContent = c.error ? '—' : egp(c.after);
+      byId('demo-left').textContent = c.error ? '—' : egp(c.left);
+      byId('demo-fee-value').textContent = c.out ? egp(c.fee) : 'من غير عمولة';
+      byId('demo-run').textContent = c.out ? '3. تنفيذ السحب' : '3. تنفيذ الإيداع';
+      byId('demo-run').disabled = !c.amount || !!c.error;
+      byId('demo-error').textContent = c.error;
+      byId('demo-error').hidden = !c.error;
+      byId('demo-total').textContent = egp(state.total);
+      byId('demo-drawer').textContent = egp(state.drawer);
+      lines.forEach((l, i) => {
+        form.querySelector(`[data-balance="${i}"]`).textContent = num(l.balance);
+        form.querySelector(`[data-left="${i}"]`).textContent = num(l.left);
+      });
+    }
+
+    function renderList() {
+      const list = byId('demo-list');
+      list.textContent = '';
+      if (!state.ops.length) {
+        const empty = document.createElement('li');
+        empty.className = 'demo-empty';
+        empty.textContent = 'العملية هتظهر هنا، وتقدر تتراجع عنها بدوسة.';
+        list.append(empty);
+        return;
+      }
+      state.ops.slice(0, 3).forEach((op) => {
+        const li = document.createElement('li');
+        const text = document.createElement('span');
+        const title = document.createElement('b');
+        title.textContent = `${op.out ? 'سحب' : 'إيداع'} ${egp(op.amount)}`;
+        const sub = document.createElement('small');
+        sub.textContent = op.line.name;
+        text.append(title, sub);
+        const undo = document.createElement('button');
+        undo.type = 'button';
+        undo.textContent = 'تراجع';
+        undo.setAttribute('aria-label', `تراجع عن ${title.textContent}`);
+        undo.addEventListener('click', () => {
+          apply(op, -1);
+          state.ops = state.ops.filter((o) => o !== op);
+          renderList();
+          render();
+        });
+        li.append(text, undo);
+        list.append(li);
+      });
+    }
+
+    function apply(op, sign) {
+      op.line.balance += sign * (op.out ? op.amount : -op.amount);
+      if (!op.out) op.line.left -= sign * op.amount;
+      state.drawer += sign * op.drawerChange;
+      state.total += sign * op.fee;
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const op = compute();
+      if (!op.amount || op.error) return;
+      apply(op, 1);
+      state.ops.unshift(op);
+      renderList();
+      render();
+    });
+    render();
   }
 
   // رابط «طريقة التثبيت» بيفتح الخطوات بتاعته على طول.
@@ -255,7 +361,7 @@
 
   function start() {
     setupTour();
-    setupVideos();
+    setupDemo();
     setupHero();
     applyLinks();
     renderVersion(FALLBACK.version);

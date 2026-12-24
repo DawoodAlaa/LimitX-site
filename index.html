@@ -17,14 +17,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></symbol>
       <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" /></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></symbol>
       <symbol id="i-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M9 20h6M12 16v4" /></symbol>
     </svg>
 
@@ -55,7 +55,7 @@
             </div>
             <p class="hero-trial">جرّبه <span data-trial-days>7</span> أيام مجانًا بكل الأقسام، من غير ما تدفع حاجة.</p>
             <p id="hero-meta" class="hero-meta">Android وWindows</p>
-            <a class="watch-link" href="#videos"><svg class="" aria-hidden="true"><use href="#i-play" /></svg>شوف البرنامج في دقيقة</a>
+            <a class="watch-link" href="#try"><svg class="" aria-hidden="true"><use href="#i-down" /></svg>جرّب عملية بنفسك دلوقتي</a>
 
             <div id="inapp-note" class="notice" hidden>
               <span><strong>التحميل ممكن ما يشتغلش من جوه فيسبوك أو إنستجرام.</strong> افتح الصفحة في Chrome وحمّل من هناك.</span>
@@ -254,19 +254,51 @@
         </div>
       </section>
 
-      <section id="videos" class="section night">
+      <section id="try" class="section night">
         <div class="container">
-          <div class="head"><h2>شوفه وهو شغال.</h2></div>
-          <div class="video-grid">
-            <article class="video-card">
-              <div class="video-frame"><video id="intro-video" controls playsinline preload="none" poster="assets/intro-poster.jpg" src="assets/limitx-intro.mp4"></video></div>
-              <div class="video-text"><h3>LimitX في دقيقة</h3><p>أهم اللي بيعمله البرنامج بسرعة.</p></div>
-            </article>
-            <article class="video-card">
-              <div class="video-frame"><button id="yt-play" class="yt-lite" type="button" data-yt="tbESDN-RKYg" aria-label="شغّل شرح البرنامج الكامل"><img src="assets/tutorial-poster.jpg" alt="" width="540" height="960" loading="lazy" /><span class="play-badge"><svg class="" aria-hidden="true"><use href="#i-play" /></svg></span></button></div>
-              <div class="video-text"><h3>شرح البرنامج كامل</h3><p>من أول رأس المال لحد آخر جرد.</p><a class="text-link" href="https://youtu.be/tbESDN-RKYg" target="_blank" rel="noopener">افتحه على يوتيوب</a></div>
-            </article>
-          </div>
+          <div class="head"><h2>جرّب عملية بنفسك.</h2><p>غيّر المبلغ وشوف الحساب بيتعمل لوحده. دي تجربة مصغّرة على الصفحة، بأرقام محل تجريبي.</p></div>
+          <form id="demo" class="demo" autocomplete="off" novalidate>
+            <div class="demo-form">
+              <fieldset class="demo-seg">
+                <legend class="sr-only">نوع العملية</legend>
+                <label><input type="radio" name="demo-type" value="out" checked /><span>سحب</span></label>
+                <label><input type="radio" name="demo-type" value="in" /><span>إيداع</span></label>
+              </fieldset>
+              <fieldset class="demo-lines">
+                <legend>1. اختار الخط</legend>
+                <label><input type="radio" name="demo-line" value="0" checked /><span><b>فودافون كاش</b><small>الرصيد <i data-balance="0">18,450</i></small><small>فاضل اليوم <i data-left="0">18,550</i></small></span></label>
+                <label><input type="radio" name="demo-line" value="1" /><span><b>أورنج كاش</b><small>الرصيد <i data-balance="1">22,750</i></small><small>فاضل اليوم <i data-left="1">28,750</i></small></span></label>
+                <label><input type="radio" name="demo-line" value="2" /><span><b>وي باي</b><small>الرصيد <i data-balance="2">4,100</i></small><small>فاضل اليوم <i data-left="2">43,900</i></small></span></label>
+              </fieldset>
+              <div class="demo-amount">
+                <label for="demo-amount">2. اكتب المبلغ</label>
+                <div><input id="demo-amount" type="text" inputmode="numeric" maxlength="7" value="2000" aria-describedby="demo-error" /><span aria-hidden="true">ج.م</span></div>
+                <p id="demo-error" class="demo-error" role="alert" hidden></p>
+              </div>
+              <fieldset id="demo-fee-row" class="demo-fee">
+                <legend>العمولة على مين؟</legend>
+                <label><input type="radio" name="demo-fee" value="customer" checked /><span>من العميل</span></label>
+                <label><input type="radio" name="demo-fee" value="amount" /><span>من المبلغ</span></label>
+              </fieldset>
+            </div>
+            <div class="demo-result">
+              <div class="demo-cash">
+                <span id="demo-cash-label">تسلّم للعميل كاش</span>
+                <output id="demo-cash" for="demo-amount">2,000 ج.م</output>
+                <small id="demo-cash-note">وتاخد منه العمولة 20 ج.م</small>
+              </div>
+              <dl class="demo-rows">
+                <div><dt>رصيد الخط بعد العملية</dt><dd id="demo-after">20,450 ج.م</dd></div>
+                <div><dt>ليمت اليوم هيفضل</dt><dd id="demo-left">18,550 ج.م</dd></div>
+                <div><dt>عمولتك</dt><dd id="demo-fee-value">20 ج.م</dd></div>
+              </dl>
+              <button id="demo-run" class="button button-primary" type="submit">3. تنفيذ السحب</button>
+              <div class="demo-log">
+                <p><span>عمولات اليوم <b id="demo-total">0 ج.م</b></span><span>الدرج <b id="demo-drawer">10,000 ج.م</b></span></p>
+                <ul id="demo-list" aria-live="polite"><li class="demo-empty">العملية هتظهر هنا، وتقدر تتراجع عنها بدوسة.</li></ul>
+              </div>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -402,7 +434,7 @@
           <div class="head"><h2>أسئلة بتتسأل كتير</h2><p>لو مش لاقي إجابتك، كلمنا.</p><a class="text-link" href="https://wa.me/201002010877" target="_blank" rel="noopener">كلم الدعم على واتساب</a></div>
           <div class="faq-list">
             <details open><summary>إزاي أشترك؟</summary><p>حمّل البرنامج واعمل حسابك، وابعتلنا الرسالة الجاهزة على واتساب عشان نبدألك 7 أيام تجربة مجانية بكل المميزات. لو عجبك، اختار باقتك على حسب عدد خطوطك، وبعد الدفع بنفعّلك على طول، وأول شهر بـ 99 ج. وكل اللي سجّلته في التجربة بيفضل زي ما هو. التجربة مرة واحدة لكل محل. ولو البرنامج ماعجبكش خلال 7 أيام من الدفع، بنرجّعلك فلوسك.</p></details>
-            <details><summary>فيه شرح للبرنامج؟</summary><p>أيوه. فيه <a class="inline-link" href="#videos">فيديو شرح كامل</a> على يوتيوب، وكل قسم جوه البرنامج فيه زرار «شرح القسم». ولو وقفت في حاجة كلمنا على واتساب.</p></details>
+            <details><summary>فيه شرح للبرنامج؟</summary><p>أيوه. كل قسم جوه البرنامج فيه زرار «شرح القسم»، وتقدر <a class="inline-link" href="#try">تجرّب عملية من هنا</a> قبل ما تحمّل. ولو وقفت في حاجة كلمنا على واتساب.</p></details>
             <details><summary>هل LimitX محتاج نت على طول؟</summary><p>لا. الشغل اليومي والبيانات على الجهاز وبيشتغلوا من غير نت. البرنامج محتاج اتصال كل فترة بس عشان يتأكد من الاشتراك.</p></details>
             <details><summary>ليه الجهاز بيطلّع تحذير وقت التثبيت؟</summary><p>لأن البرنامج بينزل من موقعنا مباشرة مش من متجر التطبيقات، وأي برنامج بالشكل ده بيظهرله نفس السؤال. الخطوات مشروحة في <a class="inline-link" href="#install">طريقة التثبيت</a>.</p></details>
             <details><summary>أقدر أشتغل على أكتر من جهاز؟</summary><p>الاشتراك لجهاز واحد. تقدر تنقل شغلك لجهاز جديد في أي وقت بالنسخة الاحتياطية.</p></details>
@@ -437,6 +469,6 @@
       <a class="button button-primary button-wide" href="#download" data-dl="auto"><svg class="dl-icon" aria-hidden="true"><use href="#i-download" /></svg><span data-label>حمّل البرنامج</span></a>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=44" defer></script>
+    <script src="app.js?v=45" defer></script>
   </body>
 </html>
