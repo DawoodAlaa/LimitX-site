@@ -5,9 +5,9 @@
   const PLANS_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/plans';
   const SITE_URL = 'https://dawoodalaa.github.io/LimitX-site/';
   const FALLBACK = {
-    version: '1.4.41',
-    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.41/LimitX-App-1.4.41.apk',
-    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.41/LimitX-Setup.exe',
+    version: '1.4.42',
+    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.42/LimitX-App-1.4.42.apk',
+    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.42/LimitX-Setup.exe',
     reader: 'https://github.com/DawoodAlaa/limitx-releases/releases/latest/download/LimitX-Reader.apk',
   };
   const LABELS = {
