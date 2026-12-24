@@ -2,6 +2,7 @@
   'use strict';
 
   const API_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/version';
+  const PLANS_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/plans';
   const SITE_URL = 'https://dawoodalaa.github.io/LimitX-site/';
   const FALLBACK = {
     version: '1.4.41',
@@ -10,8 +11,8 @@
     reader: 'https://github.com/DawoodAlaa/limitx-releases/releases/latest/download/LimitX-Reader.apk',
   };
   const LABELS = {
-    android: { main: 'حمّل للأندرويد', alt: 'أو حمّل نسخة الأندرويد', short: 'تحميل للأندرويد', meta: 'ملف APK · حوالي 24 ميجا · Android 8 أو أحدث' },
-    windows: { main: 'حمّل للويندوز', alt: 'أو حمّل نسخة الويندوز', short: 'تحميل للويندوز', meta: 'ملف Setup · حوالي 13 ميجا · Windows 10 أو أحدث' },
+    android: { main: 'حمّل للأندرويد', alt: 'أو حمّل نسخة الأندرويد', short: 'تحميل للأندرويد', meta: 'ملف APK · حوالي 25 ميجا · Android 8 أو أحدث' },
+    windows: { main: 'حمّل للويندوز', alt: 'أو حمّل نسخة الويندوز', short: 'تحميل للويندوز', meta: 'ملف Setup · حوالي 14 ميجا · Windows 10 أو أحدث' },
   };
 
   const byId = (id) => document.getElementById(id);
@@ -49,7 +50,7 @@
       link.dataset.resolved = target;
       link.classList.remove('is-loading');
       link.removeAttribute('aria-disabled');
-      if (link.dataset.dl === 'auto') setText(link, link.dataset.short ? LABELS[target].short : LABELS[target].main);
+      if (link.dataset.dl === 'auto' && !link.dataset.keep) setText(link, link.dataset.short ? LABELS[target].short : LABELS[target].main);
     });
   }
 
@@ -120,6 +121,7 @@
       if (!card) return;
       document.querySelectorAll('.install-card').forEach((c) => c.classList.remove('is-active'));
       card.classList.add('is-active');
+      card.open = true;
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 900);
   }
@@ -161,6 +163,37 @@
     } catch (error) {
       // روابط آخر إصدار معروف بتفضل شغالة لو السيرفر مردش
       console.warn('LimitX version check failed:', error);
+    }
+  }
+
+  // الأسعار من السيرفر: أي تعديل من لوحة التحكم بيظهر هنا لوحده.
+  async function loadPlans() {
+    try {
+      const response = await fetch(PLANS_URL, { cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const plans = Array.isArray(data.plans) ? data.plans : [];
+      const cards = Array.from(document.querySelectorAll('[data-plan]'));
+      if (!cards.every((card) => plans.some((p) => p.id === card.dataset.plan))) return;
+      cards.forEach((card) => {
+        const prices = plans.find((p) => p.id === card.dataset.plan).prices || {};
+        card.querySelectorAll('[data-price]').forEach((el) => {
+          const v = Number(prices[el.dataset.price]);
+          if (v > 0) el.textContent = v.toLocaleString('en-US');
+        });
+        card.querySelectorAll('[data-per]').forEach((el) => {
+          const v = Number(prices[el.dataset.per]);
+          if (v > 0) el.textContent = Math.round(v / parseInt(el.dataset.per, 10)).toLocaleString('en-US');
+        });
+        const first = Number(data.first_month_price);
+        const offer = card.querySelector('.price-offer');
+        if (offer && !(first > 0 && first < Number(prices['1m']))) offer.textContent = '';
+      });
+      if (Number(data.first_month_price) > 0) document.querySelectorAll('[data-first-month]').forEach((el) => { el.textContent = data.first_month_price; });
+      if (Number(data.trial_days) > 0) document.querySelectorAll('[data-trial-days]').forEach((el) => { el.textContent = data.trial_days; });
+    } catch (error) {
+      // الأسعار المكتوبة في الصفحة بتفضل زي ما هي لو السيرفر مردش
+      console.warn('LimitX plans check failed:', error);
     }
   }
 
@@ -210,6 +243,16 @@
     }
   }
 
+  // رابط «طريقة التثبيت» بيفتح الخطوات بتاعته على طول.
+  function openInstallFromHash() {
+    const open = () => {
+      const el = /^#install-/.test(window.location.hash) && byId(window.location.hash.slice(1));
+      if (el) el.open = true;
+    };
+    window.addEventListener('hashchange', open);
+    open();
+  }
+
   function start() {
     setupTour();
     setupVideos();
@@ -221,6 +264,8 @@
     watchClicks();
     setupStickyBar();
     loadVersion();
+    loadPlans();
+    openInstallFromHash();
     if (params.get('from') === 'app') {
       window.setTimeout(() => byId('download')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
     }
