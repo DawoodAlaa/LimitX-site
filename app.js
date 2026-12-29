@@ -5,9 +5,9 @@
   const PLANS_URL = 'https://limitx-server-production-c7b1.up.railway.app/api/plans';
   const SITE_URL = 'https://dawoodalaa.github.io/LimitX-site/';
   const FALLBACK = {
-    version: '1.4.50',
-    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.50/LimitX-App-1.4.50.apk',
-    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.50/LimitX-Setup.exe',
+    version: '1.4.51',
+    android: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.51/LimitX-App-1.4.51.apk',
+    windows: 'https://github.com/DawoodAlaa/limitx-releases/releases/download/v1.4.51/LimitX-Setup.exe',
     reader: 'https://github.com/DawoodAlaa/limitx-releases/releases/latest/download/LimitX-Reader.apk',
   };
   const LABELS = {
@@ -32,6 +32,9 @@
   const device = platform === 'android' || platform === 'windows' ? platform : '';
   // متصفح فيسبوك/إنستجرام/تيك توك الداخلي غالبًا مبيحمّلش ملفات
   const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Snapchat/i.test(ua);
+
+  // رابط الإعلان وزرار صفحة الفيسبوك: ?get=1 بيبدأ التحميل لوحده
+  const autoGet = params.get('get') === '1';
 
   function setText(el, text) {
     const label = el.querySelector('[data-label]');
@@ -75,8 +78,17 @@
       const note = byId('inapp-note');
       const open = byId('open-in-chrome');
       const fallback = encodeURIComponent(`${SITE_URL}?platform=android`);
-      open.href = `intent://dawoodalaa.github.io/LimitX-site/?platform=android#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
+      open.href = `intent://dawoodalaa.github.io/LimitX-site/?platform=android${autoGet ? '&get=1' : ''}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
       note.hidden = false;
+      if (autoGet) {
+        note.querySelector('span').innerHTML = '<strong>فاضل دوسة واحدة.</strong> فيسبوك ممكن يمنع التحميل، فافتح الصفحة في Chrome والتحميل هيبدأ لوحده.';
+        open.textContent = 'افتح في Chrome وحمّل';
+        open.className = 'button button-small button-primary';
+        // الزرار الكبير نفسه يفتح Chrome، بدل ما العميل يدوس عليه وميحصلش حاجة
+        android.removeAttribute('data-dl');
+        android.href = open.href;
+        setText(android, 'افتح في Chrome وحمّل');
+      }
     }
     const share = byId('share-whatsapp');
     if (share) share.href = `https://wa.me/?text=${encodeURIComponent(`برنامج LimitX لإدارة محل الكاش — حمّله من هنا: ${SITE_URL}`)}`;
@@ -190,7 +202,6 @@
         if (offer && !(first > 0 && first < Number(prices['1m']))) offer.textContent = '';
       });
       if (Number(data.first_month_price) > 0) document.querySelectorAll('[data-first-month]').forEach((el) => { el.textContent = data.first_month_price; });
-      if (Number(data.trial_days) > 0) document.querySelectorAll('[data-trial-days]').forEach((el) => { el.textContent = data.trial_days; });
     } catch (error) {
       // الأسعار المكتوبة في الصفحة بتفضل زي ما هي لو السيرفر مردش
       console.warn('LimitX plans check failed:', error);
@@ -359,6 +370,18 @@
     open();
   }
 
+  // يبدأ التحميل مرة واحدة في الزيارة. الآيفون وجهاز مش معروف: الصفحة بتفضل عادي.
+  // جوه متصفح فيسبوك مبنبدأش: زرار «افتح في Chrome» هو اللي بيكمّل.
+  function startAutoDownload() {
+    if (!autoGet || !device || inAppBrowser) return;
+    try {
+      if (window.sessionStorage.getItem('limitx-got')) return;
+      window.sessionStorage.setItem('limitx-got', '1');
+    } catch (error) { /* التخزين مقفول: كمّل عادي */ }
+    window.location.assign(urls[device]);
+    afterDownloadClick(device);
+  }
+
   function start() {
     setupTour();
     setupDemo();
@@ -369,7 +392,8 @@
     showAppContext();
     watchClicks();
     setupStickyBar();
-    loadVersion();
+    // نستنى رابط آخر إصدار ثانيتين بالكتير، وبعدها الرابط المعروف
+    Promise.race([loadVersion(), new Promise((done) => window.setTimeout(done, 2000))]).then(startAutoDownload);
     loadPlans();
     openInstallFromHash();
     if (params.get('from') === 'app') {
